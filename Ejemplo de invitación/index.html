@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentina · Bautizo & Primer Añito</title>
+    
+    <!-- OPEN GRAPH -->
+    <meta property="og:title" content="Valentina · Bautizo & Primer Añito">
+    <meta property="og:description" content="Acompáñanos a celebrar la vida de Valentina, un regalo del cielo.">
+    <meta property="og:image" content="https://drive.google.com/uc?export=view&id=1c4Wxjkf-hEfDWh97yzq_5MTBQ86iO-jc">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://tusitio.com">
+
+    <!-- Fuentes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'oro': '#B69121',
+                        'oro-claro': '#E8D6B5',
+                        'rosa-suave': '#FFF0F5',
+                        'texto': '#5D4037',
+                        'beige': '#FDFBF7',
+                    },
+                    fontFamily: {
+                        'script': ['"Great Vibes"', 'cursive'],
+                        'serif': ['"Cormorant Garamond"', 'serif'],
+                        'sans': ['"Montserrat"', 'sans-serif'],
+                    },
+                    animation: {
+                        'flotar': 'flotar 6s ease-in-out infinite',
+                        'fade-in': 'fadeIn 1.5s ease-out forwards',
+                        'pulse-glow': 'pulseGlow 2s ease-in-out infinite',
+                        'shimmer': 'shimmer 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        flotar: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { boxShadow: '0 0 20px rgba(225, 48, 108, 0.4), 0 0 40px rgba(225, 48, 108, 0.2)' },
+                            '50%': { boxShadow: '0 0 30px rgba(225, 48, 108, 0.6), 0 0 60px rgba(225, 48, 108, 0.3)' },
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '-200% center' },
+                            '100%': { backgroundPosition: '200% center' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FDFBF7;
+            color: #5D4037;
+            overflow-x: hidden;
+        }
+
+        .bg-texture {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.08'/%3E%3C/svg%3E");
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 10px 30px -5px rgba(182, 145, 33, 0.15);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+        .divider::before, .divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid #E8D6B5;
+            margin: 0 15px;
+            max-width: 100px;
+        }
+        .divider span {
+            color: #B69121;
+            font-size: 1.5rem;
+        }
+
+        .page-frame {
+            position: fixed;
+            top: 10px; left: 10px; right: 10px; bottom: 10px;
+            border: 1px solid rgba(182, 145, 33, 0.3);
+            pointer-events: none;
+            z-index: 50;
+            border-radius: 8px;
+        }
+
+        .icon-hover:hover {
+            transform: scale(1.1) rotate(5deg);
+            transition: transform 0.3s ease;
+        }
+
+        .instagram-btn {
+            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+            background-size: 200% 200%;
+            animation: shimmer 3s ease-in-out infinite;
+            transition: all 0.3s ease;
+        }
+        .instagram-btn:hover {
+            transform: scale(1.05) translateY(-2px);
+            box-shadow: 0 10px 30px rgba(225, 48, 108, 0.4);
+        }
+
+        .photo-card img {
+            transition: transform 0.6s ease;
+        }
+        .photo-card:hover img {
+            transform: scale(1.08);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-oro-claro selection:text-texto">
+
+    <div class="bg-texture"></div>
+    <div class="page-frame"></div>
+
+    <div class="fixed inset-0 pointer-events-none">
+        <div class="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] bg-gradient-to-br from-oro-claro/20 to-transparent rounded-full blur-[80px]"></div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-[600px] h-[600px] bg-gradient-to-tl from-rosa-suave to-transparent rounded-full blur-[80px] opacity-60"></div>
+    </div>
+
+    <main class="relative z-10 max-w-4xl mx-auto px-6 py-12">
+
+        <!-- HERO SECTION -->
+        <section class="min-h-screen flex flex-col items-center justify-center text-center relative pt-10">
+            <div class="animate-fade-in space-y-6">
+                <span class="font-sans text-oro tracking-[0.4em] uppercase text-xs md:text-sm font-semibold">La Familia Ramírez López</span>
+                <h1 class="font-script text-7xl md:text-9xl text-texto drop-shadow-sm py-4">Valentina</h1>
+                <div class="divider"><span><i class="fa-solid fa-dove text-oro text-xl"></i></span></div>
+                <div class="max-w-2xl mx-auto space-y-6 text-gray-600 font-serif leading-relaxed text-lg md:text-xl">
+                    <p class="italic text-2xl text-oro">"Un regalo del cielo que llegó para iluminar nuestras vidas."</p>
+                    <p>Nuestra Pequeña Gran Bendición. Con profunda alegría y gratitud, les invitamos a ser testigos del Bautizo y el Primer Añito de nuestra hija. Ha sido un año lleno de luz y aprendizaje, y queremos celebrar este doble motivo de felicidad rodeados del cariño de quienes más amamos. Será un encuentro para dar gracias por su vida y fortalecer su camino con la fe y el amor de nuestra familia. ¡Acompáñennos a celebrar este día tan especial!</p>
+                </div>
+                
+                <div class="mt-12 inline-block relative group cursor-default">
+                    <div class="absolute inset-0 bg-oro/10 rounded-full blur-xl group-hover:blur-2xl transition duration-500"></div>
+                    <div class="glass-card w-72 h-72 rounded-full flex flex-col items-center justify-center relative animate-flotar border-4 border-white/50">
+                         <div class="border border-oro/20 w-[90%] h-[90%] rounded-full flex flex-col items-center justify-center">
+                            <span class="font-sans text-xs tracking-[0.3em] text-gray-400 uppercase mb-2">Sábado</span>
+                            <span class="font-serif text-7xl text-oro font-medium leading-none">14</span>
+                            <span class="font-script text-4xl text-texto mt-1">Diciembre</span>
+                            <div class="w-8 h-px bg-oro my-3"></div>
+                            <span class="font-sans text-sm font-semibold text-gray-500">12:00 PM</span>
+                         </div>
+                    </div>
+                </div>
+            </div>
+            <div class="absolute bottom-10 animate-bounce text-oro/50">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M19 14l-7 7-7-7"></path></svg>
+            </div>
+        </section>
+
+        <!-- PADRES Y MADRINA -->
+        <section class="py-20 reveal">
+            <div class="text-center mb-12">
+                <h2 class="font-script text-6xl text-texto">Con la bendición de</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 max-w-3xl mx-auto">
+                <div class="glass-card p-8 rounded-2xl text-center relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-oro to-transparent"></div>
+                    <div class="w-14 h-14 mx-auto mb-4 bg-oro/10 rounded-full flex items-center justify-center">
+                        <i class="fa-solid fa-heart text-oro text-xl"></i>
+                    </div>
+                    <h3 class="font-sans text-xs uppercase tracking-widest text-oro mb-4">Sus Padres</h3>
+                    <p class="font-serif text-2xl text-gray-800">Alejandro Ramírez Castillo</p>
+                    <p class="font-script text-xl text-oro my-1">&</p>
+                    <p class="font-serif text-2xl text-gray-800">Carolina López Mendoza</p>
+                </div>
+                <div class="glass-card p-8 rounded-2xl text-center relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-oro to-transparent"></div>
+                    <div class="w-14 h-14 mx-auto mb-4 bg-oro/10 rounded-full flex items-center justify-center">
+                        <i class="fa-solid fa-star text-oro text-xl"></i>
+                    </div>
+                    <h3 class="font-sans text-xs uppercase tracking-widest text-oro mb-4">Su Madrina</h3>
+                    <p class="font-serif text-2xl text-gray-800">Gabriela Hernández Ríos</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTADOR -->
+        <section class="py-12 reveal">
+            <div class="border-y border-oro/20 py-10">
+                <h3 class="font-serif text-2xl text-center text-gray-500 italic mb-8">Falta muy poco...</h3>
+                <div class="flex flex-wrap justify-center gap-4 md:gap-8" id="countdown">
+                    <div class="text-center glass-card px-5 py-4 rounded-xl">
+                        <span id="days" class="font-serif text-4xl md:text-5xl text-texto block">00</span>
+                        <span class="text-[10px] uppercase tracking-widest text-oro">Días</span>
+                    </div>
+                    <span class="text-3xl text-oro/30 font-serif self-center">:</span>
+                    <div class="text-center glass-card px-5 py-4 rounded-xl">
+                        <span id="hours" class="font-serif text-4xl md:text-5xl text-texto block">00</span>
+                        <span class="text-[10px] uppercase tracking-widest text-oro">Horas</span>
+                    </div>
+                    <span class="text-3xl text-oro/30 font-serif self-center">:</span>
+                    <div class="text-center glass-card px-5 py-4 rounded-xl">
+                        <span id="minutes" class="font-serif text-4xl md:text-5xl text-texto block">00</span>
+                        <span class="text-[10px] uppercase tracking-widest text-oro">Min</span>
+                    </div>
+                    <span class="text-3xl text-oro/30 font-serif self-center">:</span>
+                    <div class="text-center glass-card px-5 py-4 rounded-xl">
+                        <span id="seconds" class="font-serif text-4xl md:text-5xl text-texto block">00</span>
+                        <span class="text-[10px] uppercase tracking-widest text-oro">Seg</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DETALLES DEL EVENTO -->
+        <section class="py-24 reveal">
+            <div class="text-center mb-16">
+                <h2 class="font-script text-6xl text-texto">Itinerario</h2>
+                <div class="w-24 h-1 bg-oro mx-auto mt-4 rounded-full opacity-50"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8 md:gap-12">
+                <!-- Ceremonia -->
+                <div class="glass-card rounded-t-full rounded-b-[200px] pb-16 pt-12 px-8 text-center transition hover:-translate-y-2 duration-300">
+                    <div class="w-24 h-24 mx-auto bg-white rounded-full flex items-center justify-center text-oro mb-6 shadow-md icon-hover border border-oro/20">
+                        <i class="fa-solid fa-church text-4xl text-oro"></i>
+                    </div>
+                    <h3 class="font-serif text-3xl text-texto mb-1">Ceremonia</h3>
+                    <p class="font-sans text-oro font-bold text-lg mb-4 tracking-widest">12:00 PM</p>
+                    <div class="border-t border-dashed border-gray-300 w-1/2 mx-auto my-4"></div>
+                    <p class="font-medium text-lg text-gray-800">Parroquia de San Agustín</p>
+                    <p class="text-gray-500 text-sm mt-1 font-sans"><i class="fa-solid fa-location-dot text-oro mr-1"></i>Centro Histórico, Tlaxco, Tlaxcala</p>
+                </div>
+
+                <!-- Recepción -->
+                <div class="glass-card rounded-t-full rounded-b-[200px] pb-16 pt-12 px-8 text-center transition hover:-translate-y-2 duration-300 md:mt-12">
+                    <div class="w-24 h-24 mx-auto bg-white rounded-full flex items-center justify-center text-oro mb-6 shadow-md icon-hover border border-oro/20">
+                        <i class="fa-solid fa-champagne-glasses text-4xl text-oro"></i>
+                    </div>
+                    <h3 class="font-serif text-3xl text-texto mb-1">Recepción</h3>
+                    <p class="font-sans text-oro font-bold text-lg mb-4 tracking-widest">03:30 PM</p>
+                    <div class="border-t border-dashed border-gray-300 w-1/2 mx-auto my-4"></div>
+                    <p class="font-medium text-lg text-gray-800">Salón Hacienda Los Arcos</p>
+                    <p class="text-gray-500 text-sm mt-1 font-sans"><i class="fa-solid fa-location-dot text-oro mr-1"></i>Carretera Tlaxco-Chignahuapan Km 3, Tlaxco</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- GALERÍA DE FOTOS -->
+        <section class="py-20 reveal">
+            <div class="text-center mb-12">
+                <span class="font-script text-6xl text-oro">Momentos</span>
+                <p class="font-sans text-sm text-gray-400 mt-3 tracking-widest uppercase">Un día lleno de gracia</p>
+            </div>
+
+            <div class="flex flex-col md:flex-row justify-center items-center gap-8">
+                <!-- Foto 1 -->
+                <div class="photo-card bg-white p-3 pb-12 shadow-xl rotate-[-3deg] hover:rotate-0 transition duration-500 transform hover:scale-105 hover:z-10 w-64">
+                    <div class="bg-gray-200 h-64 w-full overflow-hidden rounded-sm">
+                        <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=400&h=400&fit=crop&crop=center" alt="Decoración de fiesta" class="w-full h-full object-cover">
+                    </div>
+                    <p class="font-script text-2xl text-center mt-4 text-gray-400">Sonrisas</p>
+                </div>
+                <!-- Foto 2 -->
+                <div class="photo-card bg-white p-3 pb-12 shadow-xl rotate-[2deg] hover:rotate-0 transition duration-500 transform hover:scale-105 hover:z-10 w-64">
+                    <div class="bg-gray-200 h-64 w-full overflow-hidden rounded-sm">
+                        <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=400&h=400&fit=crop&crop=center" alt="Celebración elegante" class="w-full h-full object-cover">
+                    </div>
+                    <p class="font-script text-2xl text-center mt-4 text-gray-400">Amor</p>
+                </div>
+                <!-- Foto 3 -->
+                <div class="photo-card bg-white p-3 pb-12 shadow-xl rotate-[-1deg] hover:rotate-0 transition duration-500 transform hover:scale-105 hover:z-10 w-64">
+                    <div class="bg-gray-200 h-64 w-full overflow-hidden rounded-sm">
+                        <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=400&h=400&fit=crop&crop=center" alt="Flores de celebración" class="w-full h-full object-cover">
+                    </div>
+                    <p class="font-script text-2xl text-center mt-4 text-gray-400">Bendición</p>
+                </div>
+            </div>
+
+
+
+            <!-- Texto inspirador -->
+            <div class="text-center mt-16 max-w-2xl mx-auto">
+                <p class="font-serif text-2xl italic text-gray-600 leading-relaxed">
+                    "Cada sonrisa, cada paso, cada momento contigo es un regalo que atesoramos por siempre."
+                </p>
+            </div>
+        </section>
+
+        <!-- SECCIÓN DE AGRADECIMIENTO -->
+        <section class="py-16 reveal pb-32">
+            <div class="glass-card max-w-2xl mx-auto rounded-xl p-2 relative">
+                <div class="border-2 border-double border-oro/40 p-10 rounded-lg text-center">
+                    <div class="w-16 h-16 mx-auto mb-4 bg-oro/10 rounded-full flex items-center justify-center">
+                        <i class="fa-solid fa-hands-praying text-oro text-2xl"></i>
+                    </div>
+                    <h2 class="font-script text-5xl text-texto mb-6">Gracias</h2>
+                    <p class="font-serif text-xl text-gray-600 mb-8">
+                        Su presencia es el mejor regalo para Valentina y para nosotros.
+                    </p>
+                    <div class="divider"><span><i class="fa-solid fa-cross text-oro text-sm"></i></span></div>
+                    <p class="font-sans text-sm text-oro">Los esperamos con el corazón abierto</p>
+                    <p class="font-sans text-xs text-gray-400 mt-2"><i class="fa-solid fa-map-pin text-oro mr-1"></i>Tlaxco, Tlaxcala</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER CON CRÉDITO PARA LUIS MOTA + BOTÓN INSTAGRAM -->
+        <footer class="text-center py-12 relative z-10 border-t border-oro-claro/50">
+            
+            <!-- Sección CTA de Luis Mota -->
+            <div class="mb-10">
+                <p class="font-serif text-lg text-gray-600 mb-2">¿Te gustó esta invitación?</p>
+                <p class="font-script text-3xl text-texto mb-6">Diseñada por Luis Mota</p>
+                <p class="font-sans text-sm text-gray-500 mb-6 max-w-md mx-auto">Si quieres una invitación así de especial para tu evento, ¡contáctalo!</p>
+                
+                <a href="https://www.instagram.com/luismota1510" target="_blank" rel="noopener noreferrer"
+                   class="instagram-btn animate-pulse-glow inline-flex items-center gap-3 text-white font-sans font-semibold text-base px-8 py-4 rounded-full shadow-lg cursor-pointer no-underline tracking-wide">
+                    <i class="fa-brands fa-instagram text-2xl"></i>
+                    <span>Contacta a Luis Mota</span>
+                    <i class="fa-solid fa-arrow-right text-sm"></i>
+                </a>
+                
+                <p class="font-sans text-xs text-gray-400 mt-4">
+                    <i class="fa-brands fa-instagram text-pink-400 mr-1"></i>@luismota1510
+                </p>
+            </div>
+
+            <!-- Créditos -->
+            <div class="text-oro/60 text-xs font-sans">
+                <p class="mb-1">Hecho con <i class="fa-solid fa-heart text-red-400 mx-1"></i> por <span class="font-serif text-oro font-semibold">© Luis Mota</span></p>
+                <p>Familia Ramírez López · © 2025</p>
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        // Reveal on scroll
+        function reveal() {
+            document.querySelectorAll('.reveal').forEach(el => {
+                const top = el.getBoundingClientRect().top;
+                const winHeight = window.innerHeight;
+                if (top < winHeight - 100) el.classList.add('active');
+            });
+        }
+        window.addEventListener('scroll', reveal);
+        window.addEventListener('load', reveal);
+
+        // Countdown Logic - Diciembre 14, 2025
+        const now = new Date();
+        let target = new Date(2025, 11, 14, 12, 0, 0); // Dec 14, 2025 at 12:00 PM
+        if (now > target) target.setFullYear(target.getFullYear() + 1);
+        
+        setInterval(() => {
+            const current = new Date().getTime();
+            const dist = target.getTime() - current;
+            
+            if (dist < 0) {
+                document.getElementById('days').innerText = '00';
+                document.getElementById('hours').innerText = '00';
+                document.getElementById('minutes').innerText = '00';
+                document.getElementById('seconds').innerText = '00';
+                return;
+            }
+
+            const d = Math.floor(dist / (1000*60*60*24));
+            const h = Math.floor((dist % (1000*60*60*24)) / (1000*60*60));
+            const m = Math.floor((dist % (1000*60*60)) / (1000*60));
+            const s = Math.floor((dist % (1000*60)) / 1000);
+
+            document.getElementById('days').innerText = d < 10 ? '0'+d : d;
+            document.getElementById('hours').innerText = h < 10 ? '0'+h : h;
+            document.getElementById('minutes').innerText = m < 10 ? '0'+m : m;
+            document.getElementById('seconds').innerText = s < 10 ? '0'+s : s;
+        }, 1000);
+    </script>
+</body>
+</html>
